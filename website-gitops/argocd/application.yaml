@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: website-app
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/prabhat1009/website-devops.git
+    targetRevision: main
+    path: website-gitops/kubernetes
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
